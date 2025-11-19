@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="brand">/AXION</div>
+  <ul class="links">
+    @for (link of navLinks(); track link.label) {
+      <li>
+        <a routerLink="link.path">{{ link.label }}</a>
+      </li>
+    }
+  </ul>
+  <div class="actions">
+    @for (action of actions(); track action.label) {
+      <a
+        routerLink="action.path"
+        class="action-btn {{ action.variant === 'primary' ? 'action-btn--primary' : 'action-btn--outline' }}"
+      >
+        {{ action.label }}
+      </a>
+    }
+  </div>
+</nav>

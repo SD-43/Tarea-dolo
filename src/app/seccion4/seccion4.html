@@ -1,0 +1,34 @@
+<section class="tech" aria-labelledby="tech-title">
+  <div class="tech__container">
+    <div class="tech__left">
+      <div class="eyebrow">/TECHNOLOGY</div>
+      <h2 id="tech-title" class="tech__headline">
+        Innovation that Moves<br />
+        Your Business
+      </h2>
+
+      <div class="tech__media">
+        <img src="seccion4.png" alt="Shipping container" class="tech__img" />
+      </div>
+    </div>
+
+    <div class="tech__right">
+      <p class="tech__intro">
+        We leverage the latest technology to improve the way we manage your shipments.
+      </p>
+
+      <div class="features-grid" role="list">
+        @for (feature of features(); track feature.title) {
+          <article class="feature" role="listitem">
+            <h3 class="feature__title">{{ feature.title }}</h3>
+            <p class="feature__desc">{{ feature.description }}</p>
+            <a class="feature__link" href="{{ feature.href || '#' }}" aria-label="Learn more about {{ feature.title }}">
+              <span class="feature__link-text">Learn More</span>
+              <span class="feature__arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

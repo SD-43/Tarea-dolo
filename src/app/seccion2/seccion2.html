@@ -1,0 +1,20 @@
+<section class="cards-section" aria-labelledby="cards-title">
+  <div class="cards-section__header">
+    <h2 id="cards-title" class="cards-section__title">Logistics Solutions</h2>
+    <a class="cards-section__seeall" href="/services">See All</a>
+  </div>
+
+  <div class="cards-grid">
+    @for (card of cards(); track card.title) {
+      <article class="card">
+        <img class="card__img" src="{{ card.img }}" alt="{{ card.title }}" />
+        <div class="card__overlay"></div>
+        <div class="card__content">
+          <h3 class="card__title">{{ card.title }}</h3>
+          <p class="card__desc">{{ card.description }}</p>
+        </div>
+        <a class="card__link" href="{{ card.href || '#' }}" aria-label="Open {{ card.title }}"></a>
+      </article>
+    }
+  </div>
+</section>

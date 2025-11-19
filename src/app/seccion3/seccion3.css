@@ -1,0 +1,87 @@
+:root{
+  --bg: #f6f6f6;
+  --muted: #777;
+  --text: #111;
+  --card-shadow: 0 6px 18px rgba(10,10,10,0.04);
+  --card-radius: 14px;
+}
+
+/* Page reset */
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--text);background:#fff}
+
+/* NAVBAR */
+.nav{
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.nav__inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:14px 4vw;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  justify-content:space-between;
+}
+.nav__brand{font-weight:600;letter-spacing:2px}
+.nav__links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav__links a{color:#222;text-decoration:none;font-size:14px}
+.nav__actions{display:flex;gap:10px;align-items:center}
+.btn{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:13px;border:2px solid transparent;display:inline-block}
+.btn--outline{background:#151515;color:#fff;border-color:#151515}
+.btn--ghost{background:#fff;color:#151515;border:2px solid #ddd}
+
+/* INDUSTRIES SECTION */
+.industries-page{background:var(--bg);padding:40px 0 80px}
+.container{max-width:1200px;margin:0 auto;padding:0 4vw}
+
+/* Top row: left title and right intro+controls */
+.top-row{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-bottom:28px}
+.eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;letter-spacing:1px}
+.headline{margin:0;font-size:48px;line-height:1.02;font-weight:700}
+.top-right{justify-self:end;text-align:left}
+.intro{margin:0 0 18px;color:#444;font-size:14px;max-width:300px}
+
+/* controls */
+.controls{display:flex;align-items:center;gap:12px}
+.ctrl{width:36px;height:36px;border-radius:999px;border:1px solid #ddd;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px}
+.controls__line{height:2px;width:70px;background:#ddd;border-radius:2px}
+
+/* CARDS ROW (4x1) */
+.cards-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* Card base */
+.card{
+  background:#fff;border-radius:var(--card-radius);padding:26px 22px;box-shadow:var(--card-shadow);
+  min-height:200px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;
+}
+.card__icon{width:52px;height:52px;border-radius:999px;background:rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.card__icon--light{background:rgba(255,255,255,0.12)}
+.icon-dot{width:18px;height:18px;border-radius:999px;background:#222;display:block}
+.card__body{flex:1}
+.card__title{margin:0 0 8px 0;font-size:16px;font-weight:700}
+.card__desc{margin:0;color:#666;font-size:13px;line-height:1.45;max-width:320px}
+
+/* Active (second) card dark style like screenshot */
+.card--active{background:#3f3a3a;color:#fff;transform:translateY(-6px)}
+.card--active .card__desc{color:rgba(255,255,255,0.9)}
+.card--active .icon-dot{background:#fff}
+
+/* Rounded large corners visually similar to screenshot */
+.cards-row .card{border-radius:18px}
+
+/* Responsive: collapse to 2 cols then 1 col */
+@media (max-width:1100px){
+  .top-row{grid-template-columns:1fr 300px}
+  .cards-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .top-row{grid-template-columns:1fr;row-gap:18px}
+  .top-right{justify-self:start}
+  .headline{font-size:32px}
+  .cards-row{grid-template-columns:1fr}
+}
